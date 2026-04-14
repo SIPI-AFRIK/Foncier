@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "comment": "Bénin Foncier v45 — Cloudflare Pages Routes",
+  "include": ["/api/*"],
+  "exclude": [
+    "/benin_foncier_v45_cloudflare.html",
+    "/*.css",
+    "/*.js",
+    "/*.png",
+    "/*.jpg",
+    "/*.ico",
+    "/*.svg",
+    "/*.woff2"
+  ]
+}

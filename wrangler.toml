@@ -1,0 +1,43 @@
+# ══════════════════════════════════════════════════════════════
+# BÉNIN FONCIER v45 — Cloudflare Pages Configuration
+# ══════════════════════════════════════════════════════════════
+# Déploiement : wrangler pages deploy . --project-name=benin-foncier
+# ──────────────────────────────────────────────────────────────
+
+name = "benin-foncier"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# ── Cloudflare D1 (Base de données principale) ──────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "benin-foncier-db"
+database_id   = "REMPLACER_PAR_VOTRE_D1_DATABASE_ID"
+# Créer via : wrangler d1 create benin-foncier-db
+
+# ── Cloudflare R2 (Stockage fichiers / snapshots HTML) ───────
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "benin-foncier-storage"
+# Créer via : wrangler r2 bucket create benin-foncier-storage
+
+# ── Cloudflare KV (Sessions OTP — TTL natif) ─────────────────
+[[kv_namespaces]]
+binding = "OTP_STORE"
+id      = "REMPLACER_PAR_VOTRE_KV_NAMESPACE_ID"
+# Créer via : wrangler kv:namespace create OTP_STORE
+
+# ── Variables d'environnement (non-secrètes) ─────────────────
+[vars]
+ENVIRONMENT       = "production"
+CORS_ORIGIN       = "https://beninfoncier.pages.dev"
+SUPABASE_URL      = "https://VOTRE_PROJECT_ID.supabase.co"
+# Supabase est gardé UNIQUEMENT pour l'Auth utilisateur
+
+# ── Secrets (à injecter via Dashboard ou CLI) ─────────────────
+# wrangler secret put ANTHROPIC_API_KEY
+# wrangler secret put SUPABASE_SERVICE_KEY    ← pour vérif Auth côté serveur
+# wrangler secret put FEDAPAY_SECRET_KEY
+# wrangler secret put SMS_API_KEY             ← Africa's Talking ou infobip
+# wrangler secret put SMS_SENDER_ID           ← ex: "BeninFoncier"
+# wrangler secret put SMS_USERNAME            ← identifiant Africa's Talking
